@@ -8,13 +8,33 @@
 	--color-text-main: #252720;
 	--color-text-secondary: #75788d;
 
-	--color-accent:  #a3402b;
+	--color-accent: #a3402b;
 
 	/* Fonts */
 
-	--font-sans: "Inter", sans-serif;
-	--font-display: "Instrument Serif", sans-serif;
+	--font-sans: 'Inter', sans-serif;
+	--font-display: 'Instrument Serif', serif;
+}
 
-	/* Text */
+@layer base {
+	html,
+	body,
+	#root {
+		width: 100%;
+		min-height: 100%;
+	}
 
+	html {
+		min-height: 100%;
+	}
+
+	#root {
+		min-height: 100dvh;
+	}
+
+	* {
+		font-family: var(--font-sans);
+		color: var(--color-text-main);
+		line-height: 1.2;
+	}
 }
