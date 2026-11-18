@@ -1,1 +1,20 @@
 @import 'tailwindcss';
+
+@theme {
+	/* Colors */
+	--color-bg-main: #f6f4ee;
+	--color-bg-secondary: #e7e8dd;
+
+	--color-text-main: #252720;
+	--color-text-secondary: #75788d;
+
+	--color-accent:  #a3402b;
+
+	/* Fonts */
+
+	--font-sans: "Inter", sans-serif;
+	--font-display: "Instrument Serif", sans-serif;
+
+	/* Text */
+
+}
