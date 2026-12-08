@@ -1,5 +1,8 @@
 import { NavLink } from 'react-router';
 import { Minus, MoveUpRight, X } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../lib/api.js';
+import { useAuth } from '../features/auth/AuthContext.jsx';
 
 function SidebarButton({ to = '', label, indicator = '', onNavigate }) {
 	return (
@@ -29,6 +32,30 @@ function SidebarButton({ to = '', label, indicator = '', onNavigate }) {
 }
 
 export default function Sidebar({ isOpen, onClose }) {
+	const { user, logout } = useAuth();
+
+	const { data: posts = [] } = useQuery({
+		queryKey: ['posts'],
+		queryFn: () => api('/posts/admin/all'),
+	});
+	const { data: categories = [] } = useQuery({
+		queryKey: ['categories'],
+		queryFn: () => api('/categories'),
+	});
+	const { data: tags = [] } = useQuery({
+		queryKey: ['tags'],
+		queryFn: () => api('/tags'),
+	});
+
+	const postsCount = posts.length;
+	const draftsCount = posts.filter((post) => !post.published).length;
+	const categoriesCount = categories.length;
+	const tagsCount = tags.length;
+
+	const authorName = user?.name.toLowerCase();
+
+	const blogUrl = import.meta.env.VITE_BLOG_URL;
+
 	return (
 		<aside
 			className={`absolute top-0 left-0 max-h-dvh md:max-w-65 ${isOpen ? 'flex' : 'hidden md:flex'} w-full flex-col items-center bg-bg-secondary p-3`}
@@ -69,25 +96,25 @@ export default function Sidebar({ isOpen, onClose }) {
 						<SidebarButton
 							to="/posts"
 							label={'Posts'}
-							indicator={'27'}
+							indicator={postsCount}
 							onNavigate={onClose}
 						/>
 						<SidebarButton
 							to="/drafts"
 							label={'Drafts'}
-							indicator={'03'}
+							indicator={draftsCount}
 							onNavigate={onClose}
 						/>
 						<SidebarButton
 							to="/categories"
 							label={'Categories'}
-							indicator={'08'}
+							indicator={categoriesCount}
 							onNavigate={onClose}
 						/>
 						<SidebarButton
 							to="/tags"
 							label={'Tags'}
-							indicator={'12'}
+							indicator={tagsCount}
 							onNavigate={onClose}
 						/>
 						<SidebarButton
@@ -106,7 +133,7 @@ export default function Sidebar({ isOpen, onClose }) {
 							onNavigate={onClose}
 						/>
 						<a
-							href={''}
+							href={blogUrl}
 							className="mx-5 my-4 flex w-fit items-center gap-0.5 text-sm transition-colors duration-300 ease-in-out hover:text-accent"
 							onClick={onClose}
 						>
@@ -118,13 +145,18 @@ export default function Sidebar({ isOpen, onClose }) {
 						<hr className="w-full border-[#d2d1c7FF]" />
 					</div>
 					<div className="flex w-full flex-col gap-0.5 px-5 sm:px-8">
-						<h2 className="text-base font-bold">{'Hamza Chera'}</h2>
+						<h2 className="text-base font-bold capitalize">
+							{authorName}
+						</h2>
 						<p className="text-xs text-text-secondary">
 							Editor & author
 						</p>
 						<button
 							className="my-7 flex w-fit cursor-pointer items-center gap-0.5 text-sm text-text-secondary transition-colors duration-300 ease-in-out hover:text-accent"
-							onClick={onClose}
+							onClick={() => {
+								onClose();
+								logout();
+							}}
 						>
 							<span>Sign out</span>
 							<MoveUpRight size={12} />
