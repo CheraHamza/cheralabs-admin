@@ -33,9 +33,11 @@ export default function Sidebar({ isOpen, onClose }) {
 		<aside
 			className={`absolute top-0 left-0 max-h-dvh md:max-w-65 ${isOpen ? 'flex' : 'hidden md:flex'} w-full flex-col items-center bg-bg-secondary p-3`}
 		>
-			<header class="flex w-full flex-col gap-4 sm:px-5 pt-4">
+			<header className="flex w-full flex-col gap-4 pt-4 sm:px-5">
 				<div className="flex items-center justify-between gap-2">
-					<h1 class="font-display text-brand opacity-0">margin.</h1>
+					<h1 className="font-display text-brand opacity-0">
+						margin.
+					</h1>
 
 					<button
 						className="cursor-pointer hover:text-accent md:hidden"
@@ -45,19 +47,19 @@ export default function Sidebar({ isOpen, onClose }) {
 					</button>
 				</div>
 
-				<p class="text-xxs tracking-[0.08em] text-text-secondary">
+				<p className="text-xxs tracking-[0.08em] text-text-secondary">
 					THE AUTHOR'S DESK
 				</p>
 			</header>
-			<div class="w-full sm:px-5 py-4">
-				<hr class="w-full border-text-main" />
+			<div className="w-full py-4 sm:px-5">
+				<hr className="w-full border-text-main" />
 			</div>
 			<div className="flex w-full scrollbar-thin scrollbar-thumb-transparent flex-col overflow-y-scroll hover:scrollbar-thumb-[#b3b4ac]">
-				<div class="flex w-full flex-col items-center">
-					<p class="my-5 w-full sm:px-5 text-xxs tracking-[0.08em] text-text-secondary">
+				<div className="flex w-full flex-col items-center">
+					<p className="my-5 w-full text-xxs tracking-[0.08em] text-text-secondary sm:px-5">
 						PUBLICATIONS
 					</p>
-					<div class="mb-5 flex w-full flex-col gap-1 sm:px-3">
+					<div className="mb-5 flex w-full flex-col gap-1 sm:px-3">
 						<SidebarButton
 							to="/dashboard"
 							label={'Overview'}
@@ -94,8 +96,8 @@ export default function Sidebar({ isOpen, onClose }) {
 							onNavigate={onClose}
 						/>
 					</div>
-					<div class="w-full sm:px-8 py-4">
-						<hr class="w-full border-[#d2d1c7FF]" />
+					<div className="w-full py-4 sm:px-8">
+						<hr className="w-full border-[#d2d1c7FF]" />
 					</div>
 					<div className="flex w-full flex-col gap-1 sm:px-3">
 						<SidebarButton
@@ -112,8 +114,8 @@ export default function Sidebar({ isOpen, onClose }) {
 							<MoveUpRight size={14} />
 						</a>
 					</div>
-					<div class="w-full sm:px-8 py-10">
-						<hr class="w-full border-[#d2d1c7FF]" />
+					<div className="w-full py-10 sm:px-8">
+						<hr className="w-full border-[#d2d1c7FF]" />
 					</div>
 					<div className="flex w-full flex-col gap-0.5 px-5 sm:px-8">
 						<h2 className="text-base font-bold">{'Hamza Chera'}</h2>
