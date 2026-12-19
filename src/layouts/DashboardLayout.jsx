@@ -6,21 +6,21 @@ import { useState } from 'react';
 export default function DashboardLayout() {
 	const [sidebar, setSidebar] = useState(false);
 
-	const handleSidebarOpen = () => { 
+	const handleSidebarOpen = () => {
 		setSidebar(true);
 	};
 
 	const handleSidebarClose = () => {
-		setSidebar(false); 
+		setSidebar(false);
 	};
 
 	return (
-		<div className="grid min-h-dvh grid-cols-1 grid-rows-[auto_1fr] bg-bg-main p-3">
-			<header className="flex items-center justify-between py-4 sm:px-5">
-				<h1 className="z-1 font-display text-brand">margin.</h1>
+		<div className="grid min-h-dvh grid-cols-1 grid-rows-[auto_1fr] bg-bg-main md:grid-cols-2">
+			<header className="flex items-center justify-between px-3 py-7 sm:px-8 md:hidden">
+				<h1 className="font-display text-brand">margin.</h1>
 
 				<button
-					className="cursor-pointer hover:text-accent md:hidden"
+					className="cursor-pointer hover:text-accent"
 					onClick={handleSidebarOpen}
 				>
 					<Menu size={24} />

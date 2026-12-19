@@ -58,11 +58,11 @@ export default function Sidebar({ isOpen, onClose }) {
 
 	return (
 		<aside
-			className={`absolute top-0 left-0 max-h-dvh md:max-w-65 ${isOpen ? 'flex' : 'hidden md:flex'} w-full flex-col items-center bg-bg-secondary p-3`}
+			className={`absolute top-0 left-0 max-h-dvh md:max-w-65 ${isOpen ? 'flex' : 'hidden md:flex md:relative'} w-full flex-col items-center bg-bg-secondary p-3`}
 		>
 			<header className="flex w-full flex-col gap-4 pt-4 sm:px-5">
 				<div className="flex items-center justify-between gap-2">
-					<h1 className="font-display text-brand opacity-0">
+					<h1 className="font-display text-brand ">
 						margin.
 					</h1>
 
