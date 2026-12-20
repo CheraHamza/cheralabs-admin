@@ -24,7 +24,7 @@ export default function DashboardLayout() {
 				<h1 className="font-display text-brand">margin.</h1>
 
 				<button
-					className="cursor-pointer hover:text-accent"
+					className="cursor-pointer transition-colors duration-300 ease-in-out hover:text-accent"
 					onClick={handleSidebarOpen}
 				>
 					<Menu size={24} />
