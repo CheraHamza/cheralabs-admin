@@ -16,12 +16,12 @@ export default function Breadcrumbs() {
 		});
 
 	return (
-		<div className="flex gap-1 text-sm text-text-secondary">
+		<div className="flex gap-1 text-xxs font-la text-text-secondary">
 			{breadcrumbs.map((breadcrumb, index) => (
 				<span key={breadcrumb.to} className="flex gap-1">
 					<Link
 						to={breadcrumb.to}
-						className="capitalize hover:underline active:text-accent"
+						className="uppercase hover:underline active:text-accent"
 					>
 						{breadcrumb.label}
 					</Link>
